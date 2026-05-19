@@ -1,0 +1,14 @@
+com\ecommerce\service\ProductService.class
+com\ecommerce\model\Product.class
+com\ecommerce\dao\OrderDao.class
+com\ecommerce\config\GlobalModelAdvice.class
+com\ecommerce\dao\ProductDao.class
+com\ecommerce\controller\AuthController.class
+com\ecommerce\EcommerceApplication.class
+com\ecommerce\controller\CartPageController.class
+com\ecommerce\service\OrderService.class
+com\ecommerce\config\WebMvcConfig.class
+com\ecommerce\controller\ProductController.class
+com\ecommerce\controller\CheckoutController.class
+com\ecommerce\model\OrderRequest.class
+com\ecommerce\model\OrderRequest$CartItemPayload.class

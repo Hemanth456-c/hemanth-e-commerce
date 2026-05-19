@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="site-main">
+    <section class="hero">
+        <h1>Discover what you love</h1>
+        <p>Browse our curated collection — add to cart and checkout in seconds.</p>
+    </section>
+
+    <section class="filters-bar">
+        <form class="search-form" th:action="@{/products}" method="get" id="searchForm">
+            <input type="search" name="q" placeholder="Search products…"
+                   th:value="${searchQuery}" id="searchInput" aria-label="Search products"/>
+            <select name="category" id="categoryFilter" aria-label="Filter by category">
+                <option value="all" th:selected="${selectedCategory == 'all'}">All categories</option>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat}"
+                        th:text="${cat}"
+                        th:selected="${selectedCategory != null and selectedCategory.equalsIgnoreCase(cat)}">
+                </option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </section>
+
+    <section class="products-section">
+        <p class="results-meta" th:if="${products.isEmpty()}">No products match your search.</p>
+        <p class="results-meta" th:unless="${products.isEmpty()}"
+           th:text="${products.size()} + ' product(s) found'">10 products found</p>
+
+        <div class="product-grid" id="productGrid">
+            <article class="product-card" th:each="p : ${products}"
+                     th:attr="data-name=${p.name}, data-category=${p.category}">
+                <a th:href="@{/products/{id}(id=${p.id})}" class="product-card-image">
+                    <img th:src="${p.imageUrl}" th:alt="${p.name}" loading="lazy"/>
+                </a>
+                <div class="product-card-body">
+                    <span class="product-category" th:text="${p.category}">Category</span>
+                    <h2><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}">Product</a></h2>
+                    <p class="product-price" th:text="'$' + ${#numbers.formatDecimal(p.price, 1, 2)}">$0.00</p>
+                    <button type="button" class="btn btn-primary btn-block add-to-cart-btn"
+                            th:attr="data-id=${p.id},
+                                     data-name=${p.name},
+                                     data-price=${p.price},
+                                     data-image=${p.imageUrl}">
+                        Add to Cart
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

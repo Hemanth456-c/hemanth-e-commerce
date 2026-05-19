@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${pageTitle != null ? pageTitle + ' | ShopEase' : 'ShopEase'}">ShopEase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+<header th:fragment="header" class="site-header">
+    <div class="header-inner">
+        <a th:href="@{/products}" class="logo">Shop<span>Ease</span></a>
+        <nav class="main-nav" id="mainNav">
+            <a th:href="@{/products}">Shop</a>
+            <a th:href="@{/cart}" class="nav-cart">
+                Cart
+                <span class="cart-badge" id="navCartCount">0</span>
+            </a>
+            <a th:href="@{/checkout}">Checkout</a>
+        </nav>
+        <div class="auth-nav">
+            <th:block th:if="${userEmail != null}">
+                <span class="user-greeting" th:text="'Hi, ' + ${userName}">Hi, User</span>
+                <a th:href="@{/logout}" class="btn btn-ghost btn-sm">Logout</a>
+            </th:block>
+            <th:block th:unless="${userEmail != null}">
+                <a th:href="@{/login}" class="btn btn-ghost btn-sm">Login</a>
+                <a th:href="@{/signup}" class="btn btn-primary btn-sm">Sign Up</a>
+            </th:block>
+        </div>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <p>&copy; 2026 ShopEase — Mini E-Commerce (Spring MVC + JDBC)</p>
+</footer>
+
+<div th:fragment="scripts">
+    <script th:src="@{/js/cart.js}"></script>
+    <script th:src="@{/js/main.js}"></script>
+</div>
+</body>
+</html>

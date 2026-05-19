@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="site-main">
+    <section class="success-card">
+        <div class="success-icon">✓</div>
+        <h1>Thank you for your order!</h1>
+        <p>Your order has been placed successfully. This is a simulated checkout — no real charge was made.</p>
+        <p class="order-id" id="orderIdDisplay"></p>
+        <a th:href="@{/products}" class="btn btn-primary">Continue Shopping</a>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('orderId');
+    if (orderId) {
+        document.getElementById('orderIdDisplay').textContent = 'Order #' + orderId;
+    }
+</script>
+</body>
+</html>
